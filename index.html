@@ -1,0 +1,649 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>EV Online Secure Test</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f2f2;
+text-align:center;
+}
+
+#box{
+width:900px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+}
+
+.option{
+display:block;
+margin:8px;
+font-size:16px;
+text-align:left;
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+cursor:pointer;
+}
+
+#cam{
+position:fixed;
+right:10px;
+bottom:10px;
+width:200px;
+border:2px solid black;
+}
+
+</style>
+
+<script>
+
+/* GOOGLE SCRIPT API */
+
+const API="https://script.google.com/macros/s/AKfycbz4sPtgwcJk1QJpLpIfGoqUTW9mzhP7W7aLNIzBCLBurko2MBumR5sNTgtQTre_wVFa2Q/exec";
+
+/* QUESTION BANK (you can paste your full bank here) */
+
+let allQuestions=[
+
+{
+"q":"The first practical electric vehicle was developed in the",
+"options":["1700s","1800s","1900s","2000s"],
+"answer":"1800s"
+},
+{
+"q":"The first crude electric carriage was built by",
+"options":["Nikola Tesla","Robert Anderson","Thomas Edison","Karl Benz"],
+"answer":"Robert Anderson"
+},
+{
+"q":"Electric vehicles were more popular than gasoline cars in the",
+"options":["1950s","1960s","Early 1900s","1980s"],
+"answer":"Early 1900s"
+},
+{
+"q":"The decline of EVs in the early 20th century was mainly due to",
+"options":["Lack of electricity","High battery capacity","Cheap gasoline and mass production of IC engines","Government regulations"],
+"answer":"Cheap gasoline and mass production of IC engines"
+},
+{
+"q":"The invention of the electric starter motor for gasoline vehicles was by",
+"options":["Nikola Tesla","Henry Ford","Charles Kettering","Robert Bosch"],
+"answer":"Charles Kettering"
+},
+{
+"q":"The oil crisis of the 1970s renewed interest in",
+"options":["Steam vehicles","Diesel engines","Electric vehicles","Jet engines"],
+"answer":"Electric vehicles"
+},
+{
+"q":"The first modern mass-produced hybrid car was",
+"options":["Honda Civic","Toyota Prius","Nissan Leaf","Tesla Model S"],
+"answer":"Toyota Prius"
+},
+{
+"q":"Toyota Prius was first launched in",
+"options":["1990","1995","1997","2005"],
+"answer":"1997"
+},
+{
+"q":"Which company pioneered modern electric vehicle commercialization?",
+"options":["Ford","Toyota","Tesla","BMW"],
+"answer":"Tesla"
+},
+{
+"q":"Which battery technology enabled modern EV development?",
+"options":["Lead acid","Nickel iron","Lithium-ion","Zinc carbon"],
+"answer":"Lithium-ion"
+},
+{
+"q":"Lithium battery advantage",
+"options":["Low energy","High energy density","Heavy weight","Low voltage"],
+"answer":"High energy density"
+}
+,{"q":"The first electric vehicle in India was launched by","options":["Tata","Mahindra","Reva Electric Car Company","Maruti"],"answer":"Reva Electric Car Company"},
+{"q":"The Reva electric car was introduced in","options":["1995","2001","2005","2010"],"answer":"2001"},
+{"q":"EV adoption increased due to","options":["Internet development","Environmental regulations","Banking reforms","Satellite communication"],"answer":"Environmental regulations"},
+{"q":"Which international agreement promotes EV adoption to reduce emissions?","options":["Kyoto Protocol","Paris Agreement","Geneva Convention","Montreal Treaty"],"answer":"Paris Agreement"},
+{"q":"Early EV batteries mainly used","options":["Lithium polymer","Lead acid batteries","Sodium ion","Nickel cadmium"],"answer":"Lead acid batteries"},
+{"q":"Hybrid vehicles combine","options":["Diesel and petrol engines","Electric motor and internal combustion engine","Two electric motors","Hydrogen and petrol"],"answer":"Electric motor and internal combustion engine"},
+{"q":"The term HEV stands for","options":["Hybrid Electric Vehicle","Hybrid Energy Vehicle","High Efficiency Vehicle","Hydrogen Engine Vehicle"],"answer":"Hybrid Electric Vehicle"},
+{"q":"The major reason EVs were initially abandoned was","options":["Lack of drivers","Poor roads","Limited battery range","Lack of steering systems"],"answer":"Limited battery range"},
+{"q":"Government incentives for EVs mainly aim to","options":["Increase taxes","Reduce speed limits","Promote clean transportation","Reduce manufacturing"],"answer":"Promote clean transportation"},
+{"q":"EV revival in the 21st century is mainly due to","options":["Fashion trends","Climate change concerns","Smartphone growth","Sports industry"],"answer":"Climate change concerns"},
+{"q":"The main need for EVs is to reduce","options":["Traffic","Greenhouse gas emissions","Road accidents","Urbanization"],"answer":"Greenhouse gas emissions"},
+{"q":"Electric vehicles reduce dependence on","options":["Water","Coal","Petroleum fuels","Natural gas"],"answer":"Petroleum fuels"},
+{"q":"EVs help in improving","options":["Satellite communication","Internet speed","Air quality","Soil fertility"],"answer":"Air quality"},
+{"q":"Hybrid vehicles improve fuel economy by","options":["Increasing fuel tank size","Using regenerative braking","Increasing engine size","Reducing tyre pressure"],"answer":"Using regenerative braking"},
+{"q":"Regenerative braking converts","options":["Chemical energy to heat","Kinetic energy into electrical energy","Heat into fuel","Solar energy to electricity"],"answer":"Kinetic energy into electrical energy"},
+{"q":"Electric vehicles produce","options":["High CO2 emissions","Zero tailpipe emissions","High sulfur emissions","High nitrogen emissions"],"answer":"Zero tailpipe emissions"},
+{"q":"EVs help reduce","options":["Ocean pollution","Urban air pollution","Radio pollution","Light pollution"],"answer":"Urban air pollution"},
+{"q":"Electric motors are preferred because they have","options":["Low efficiency","High efficiency","High noise","Low torque"],"answer":"High efficiency"},
+{"q":"Typical EV motor efficiency is about","options":["30%","50%","90%","20%"],"answer":"90%"},
+{"q":"Hybrid vehicles reduce fuel consumption especially in","options":["Highways","City traffic","Mountains","Airports"],"answer":"City traffic"},
+{"q":"Plug-in hybrid vehicles are abbreviated as","options":["HEV","BEV","PHEV","ICE"],"answer":"PHEV"},
+{"q":"BEV stands for","options":["Battery Engine Vehicle","Battery Electric Vehicle","Bio Electric Vehicle","Battery Energy Vehicle"],"answer":"Battery Electric Vehicle"},
+{"q":"Electric vehicles have fewer","options":["Wheels","Lights","Moving mechanical parts","Seats"],"answer":"Moving mechanical parts"},
+{"q":"EV maintenance cost is generally","options":["Very high","Lower than ICE vehicles","Same as petrol vehicles","Unlimited"],"answer":"Lower than ICE vehicles"},
+{"q":"EV charging infrastructure includes","options":["Petrol pumps","Diesel pumps","Charging stations","Water stations"],"answer":"Charging stations"},
+{"q":"EV batteries store energy in","options":["Mechanical form","Thermal form","Chemical form","Magnetic form"],"answer":"Chemical form"},
+{"q":"One disadvantage of EVs is","options":["High torque","Low noise","Limited driving range","High efficiency"],"answer":"Limited driving range"},
+{"q":"Hybrid vehicles reduce engine load by","options":["Increasing RPM","Sharing power with electric motor","Increasing weight","Removing battery"],"answer":"Sharing power with electric motor"},
+{"q":"Electric vehicles are ideal for","options":["Long flights","Urban commuting","Sea transport","Space travel"],"answer":"Urban commuting"},
+{"q":"Government EV policies mainly aim to","options":["Reduce internet speed","Promote sustainable mobility","Increase fuel imports","Reduce electricity supply"],"answer":"Promote sustainable mobility"},
+{"q":"Lithium battery advantage","options":["Low energy","High energy density","Heavy weight","Low voltage"],"answer":"High energy density"},{"q":"Transportation contributes significantly to","options":["Water pollution","Greenhouse gas emissions","Soil erosion","Nuclear pollution"],"answer":"Greenhouse gas emissions"},
+{"q":"EVs help reduce","options":["Rainfall","Carbon footprint","Soil fertility","Ocean currents"],"answer":"Carbon footprint"},
+{"q":"EV adoption supports","options":["Space exploration","Sustainable development","Industrial pollution","Deforestation"],"answer":"Sustainable development"},
+{"q":"EVs improve public health by reducing","options":["Food waste","Air pollutants","Water usage","Fertilizers"],"answer":"Air pollutants"},
+{"q":"Major air pollutants from vehicles include","options":["Oxygen","Hydrogen","NOx and CO","Helium"],"answer":"NOx and CO"},
+{"q":"Electric vehicles reduce","options":["Noise pollution slightly","Noise pollution significantly","Ocean pollution","Plastic waste"],"answer":"Noise pollution significantly"},
+{"q":"EVs are important for achieving","options":["GDP growth","Net-zero emissions targets","Population growth","Internet expansion"],"answer":"Net-zero emissions targets"},
+{"q":"EV technology promotes development in","options":["Mining","Renewable energy integration","Fishing","Textile industry"],"answer":"Renewable energy integration"},
+{"q":"Electric mobility contributes to","options":["Higher fossil fuel demand","Energy security","More pollution","Oil imports"],"answer":"Energy security"},
+{"q":"Social benefit of EV adoption includes","options":["Higher noise levels","Cleaner cities","Increased smog","Higher CO emissions"],"answer":"Cleaner cities"},
+
+{"q":"Modern EV drive-trains primarily use","options":["Petrol engines","Electric motors","Steam engines","Jet turbines"],"answer":"Electric motors"},
+{"q":"EV energy source is mainly","options":["Petrol","Diesel","Electricity stored in batteries","LPG"],"answer":"Electricity stored in batteries"},
+{"q":"Increased EV adoption increases demand for","options":["Diesel","Petrol","Electric power","Natural gas"],"answer":"Electric power"},
+{"q":"EV charging affects","options":["Water distribution","Electric grid load","Internet bandwidth","Soil quality"],"answer":"Electric grid load"},
+{"q":"Smart charging helps","options":["Increase pollution","Balance electricity demand","Reduce road width","Increase fuel prices"],"answer":"Balance electricity demand"},
+{"q":"Renewable energy integration with EVs helps","options":["Increase oil demand","Reduce carbon emissions","Increase coal usage","Reduce electricity supply"],"answer":"Reduce carbon emissions"},
+{"q":"Vehicle-to-Grid (V2G) technology allows","options":["Fuel supply to engines","EV batteries to supply power back to grid","Cars to fly","Engines to store water"],"answer":"EV batteries to supply power back to grid"},
+{"q":"Modern EV motors commonly include","options":["DC series motors","Permanent Magnet Synchronous Motors","Steam turbines","Induction heaters"],"answer":"Permanent Magnet Synchronous Motors"},
+{"q":"Electrified drive-trains improve","options":["Noise levels","Energy efficiency","Fuel leakage","Engine vibration"],"answer":"Energy efficiency"},
+{"q":"Hybrid drive-trains reduce","options":["Electricity consumption","Fuel consumption","Water consumption","Road friction"],"answer":"Fuel consumption"},
+
+{"q":"Electrification of vehicles supports","options":["Oil dependency","Decarbonization of transport sector","Fossil fuel expansion","Mining expansion"],"answer":"Decarbonization of transport sector"},
+{"q":"Grid demand due to EVs can be managed using","options":["Petrol stations","Smart grid technology","Satellite communication","Fiber optics"],"answer":"Smart grid technology"},
+{"q":"Electric mobility supports","options":["Fossil fuel dominance","Energy diversification","Oil monopoly","Coal transport"],"answer":"Energy diversification"},
+{"q":"EV batteries can store energy from","options":["Diesel generators","Solar and wind power","Petrol pumps","Gas turbines"],"answer":"Solar and wind power"},
+{"q":"Drive-train electrification reduces","options":["Mechanical complexity","Fuel consumption and emissions","Tire wear","Road construction"],"answer":"Fuel consumption and emissions"},
+{"q":"EV charging during off-peak hours helps","options":["Increase peak load","Improve grid stability","Reduce electricity generation","Stop power plants"],"answer":"Improve grid stability"},
+{"q":"Electrified transportation reduces","options":["Electricity demand","Oil demand","Battery usage","Solar power"],"answer":"Oil demand"},
+{"q":"EV adoption encourages development of","options":["Oil refineries","Battery manufacturing industry","Coal plants","Textile mills"],"answer":"Battery manufacturing industry"},
+{"q":"EV drive-trains convert electrical energy into","options":["Chemical energy","Mechanical energy","Nuclear energy","Thermal radiation"],"answer":"Mechanical energy"},
+{"q":"The future of transportation is expected to be dominated by","options":["Steam vehicles","Petrol vehicles","Electric mobility","Horse carts"],"answer":"Electric mobility"},
+
+{"q":"Which vehicle type uses spark ignition?","options":["Diesel vehicle","Petrol vehicle","Electric vehicle","Hybrid vehicle"],"answer":"Petrol vehicle"},
+{"q":"Diesel engines use which ignition method?","options":["Spark ignition","Compression ignition","Magnetic ignition","Electric ignition"],"answer":"Compression ignition"},
+{"q":"Electric vehicles operate using","options":["Petrol engines","Diesel engines","Electric motors","Steam turbines"],"answer":"Electric motors"},
+{"q":"Hybrid vehicles combine","options":["Petrol and diesel engines","Diesel and electric motors","Internal combustion engine and electric motor","Solar and steam engines"],"answer":"Internal combustion engine and electric motor"},
+{"q":"Which vehicle type produces zero tailpipe emissions?","options":["Diesel","Petrol","Hybrid","Electric vehicle"],"answer":"Electric vehicle"},
+{"q":"Diesel engines generally have","options":["Lower efficiency","Higher thermal efficiency","Same efficiency as petrol","No efficiency"],"answer":"Higher thermal efficiency"},
+{"q":"Petrol engines are preferred for","options":["Heavy trucks","Ships","Light passenger cars","Electric trains"],"answer":"Light passenger cars"},
+{"q":"Electric vehicles require","options":["Fuel tanks","Oil filters","Battery packs","Carburetors"],"answer":"Battery packs"},
+{"q":"Hybrid vehicles improve efficiency mainly through","options":["Bigger engines","Energy recovery systems","More fuel consumption","Extra transmissions"],"answer":"Energy recovery systems"},
+{"q":"Which vehicle has the lowest noise level?","options":["Diesel vehicle","Petrol vehicle","Hybrid vehicle","Electric vehicle"],"answer":"Electric vehicle"},
+
+{"q":"Lithium battery advantage","options":["Low energy","High energy density","Heavy weight","Low voltage"],"answer":"High energy density"},{"q":"Diesel engines produce higher","options":["CO emissions","NOx and particulate emissions","Oxygen emissions","Water vapor"],"answer":"NOx and particulate emissions"},
+{"q":"Electric motors provide","options":["Low starting torque","High starting torque","No torque","Constant torque only"],"answer":"High starting torque"},
+{"q":"Petrol vehicles usually have","options":["High compression ratio","Lower compression ratio than diesel","No compression","Infinite compression"],"answer":"Lower compression ratio than diesel"},
+{"q":"Hybrid vehicles reduce fuel consumption by","options":["Increasing engine size","Using electric motor assistance","Increasing fuel injection","Reducing battery capacity"],"answer":"Using electric motor assistance"},
+{"q":"Electric vehicles convert electrical energy into","options":["Chemical energy","Thermal energy","Mechanical energy","Nuclear energy"],"answer":"Mechanical energy"},
+{"q":"Diesel vehicles are commonly used for","options":["Small toys","Heavy-duty transport","Bicycles","Electric scooters"],"answer":"Heavy-duty transport"},
+{"q":"Electric vehicles have fewer","options":["Wheels","Moving mechanical parts","Motors","Controllers"],"answer":"Moving mechanical parts"},
+{"q":"Hybrid vehicles operate in","options":["Only electric mode","Only petrol mode","Multiple modes","Steam mode"],"answer":"Multiple modes"},
+{"q":"Electric vehicles are powered by","options":["LPG","Petrol","Electric batteries","Coal"],"answer":"Electric batteries"},
+{"q":"Which vehicle type offers the highest efficiency overall?","options":["Petrol vehicle","Diesel vehicle","Hybrid vehicle","Electric vehicle"],"answer":"Electric vehicle"},
+
+{"q":"Typical electric motor efficiency is about","options":["40%","50%","90%","20%"],"answer":"90%"},
+{"q":"Internal combustion engine efficiency is roughly","options":["30–40%","80–90%","60–70%","10%"],"answer":"30–40%"},
+{"q":"Hybrid vehicles improve fuel economy mainly in","options":["Highways","City driving conditions","Air travel","Railway transport"],"answer":"City driving conditions"},
+{"q":"Electric vehicles achieve regenerative braking by","options":["Mechanical braking","Hydraulic braking","Converting kinetic energy to electricity","Magnetic friction"],"answer":"Converting kinetic energy to electricity"},
+{"q":"Diesel engines operate at","options":["Low compression ratio","High compression ratio","Zero compression","Negative compression"],"answer":"High compression ratio"},
+{"q":"Electric vehicles eliminate the need for","options":["Steering system","Brakes","Gearbox in many cases","Wheels"],"answer":"Gearbox in many cases"},
+{"q":"Hybrid vehicles reduce fuel consumption by","options":["Increasing engine power","Shutting off engine during idle","Increasing engine speed","Removing electric motor"],"answer":"Shutting off engine during idle"},
+{"q":"Petrol engines are smoother due to","options":["Low torque","Spark ignition combustion","Low fuel use","High vibration"],"answer":"Spark ignition combustion"},
+{"q":"Diesel engines generally produce","options":["Less torque","Higher torque","No torque","Negative torque"],"answer":"Higher torque"},
+{"q":"Electric vehicles provide instant","options":["Fuel injection","Ignition","Torque","Combustion"],"answer":"Torque"},
+
+{"q":"Hybrid vehicles can operate in","options":["Electric mode","Engine mode","Combined mode","All of the above"],"answer":"All of the above"},
+{"q":"Which vehicle has the lowest operating cost per km?","options":["Petrol","Diesel","Electric vehicle","Hybrid"],"answer":"Electric vehicle"},
+{"q":"Diesel vehicles are preferred for","options":["Low mileage driving","Long-distance transportation","Short trips","City traffic only"],"answer":"Long-distance transportation"},
+{"q":"Electric vehicles require","options":["Fuel pumps","Charging infrastructure","Carburetors","Exhaust systems"],"answer":"Charging infrastructure"},
+{"q":"Hybrid vehicles reduce emissions compared to","options":["Electric vehicles","Conventional ICE vehicles","Solar vehicles","Hydrogen vehicles"],"answer":"Conventional ICE vehicles"},
+{"q":"Electric vehicles have","options":["High vibration","Low vibration","Medium vibration","No vibration control"],"answer":"Low vibration"},
+{"q":"Diesel engines are more efficient because of","options":["Low pressure","High compression ratio","Low temperature","Low torque"],"answer":"High compression ratio"},
+{"q":"Hybrid vehicles reduce fuel usage through","options":["Increased friction","Energy recovery systems","Larger engines","Fuel leakage"],"answer":"Energy recovery systems"},
+{"q":"Electric vehicles are best suited for","options":["Aviation","Urban commuting","Ocean travel","Agriculture"],"answer":"Urban commuting"},
+{"q":"Hybrid vehicles provide better mileage because","options":["Larger fuel tanks","Electric motor assists engine","High fuel consumption","Low compression ratio"],"answer":"Electric motor assists engine"},
+
+{"q":"One major limitation of EVs is","options":["High torque","Limited driving range","Low efficiency","Low speed"],"answer":"Limited driving range"},
+{"q":"EV batteries are generally","options":["Cheap","Expensive","Weightless","Disposable"],"answer":"Expensive"},
+{"q":"Charging time of EVs is","options":["Instant","Longer than fuel refilling","1 second","Zero time"],"answer":"Longer than fuel refilling"},
+{"q":"Battery degradation occurs due to","options":["Low temperature only","Repeated charging cycles","Sunlight","Wind energy"],"answer":"Repeated charging cycles"},
+{"q":"Hybrid vehicles have","options":["Simple systems","Complex control systems","No electronics","No sensors"],"answer":"Complex control systems"},
+{"q":"EV battery replacement cost is","options":["Very low","Very high","Free","Constant"],"answer":"Very high"},
+{"q":"Limited charging infrastructure is a","options":["Mechanical issue","Infrastructure challenge","Chemical reaction","Software bug"],"answer":"Infrastructure challenge"},
+{"q":"Hybrid vehicles are heavier due to","options":["Extra wheels","Dual power systems","Bigger seats","Smaller engines"],"answer":"Dual power systems"},
+{"q":"Electric vehicles depend heavily on","options":["Water supply","Electric power grid","Oil wells","Coal mines"],"answer":"Electric power grid"},
+{"q":"Battery recycling is","options":["Not needed","An environmental challenge","Impossible","Illegal"],"answer":"An environmental challenge"},
+
+{"q":"Lithium battery advantage","options":["Low energy","High energy density","Heavy weight","Low voltage"],"answer":"High energy density"},{"q":"Major challenge in EVs is","options":["Engine cooling","Battery energy density","Fuel injection","Carburetor design"],"answer":"Battery energy density"},
+{"q":"Energy density of batteries is","options":["Higher than petrol","Lower than petrol","Same as diesel","Infinite"],"answer":"Lower than petrol"},
+{"q":"Thermal management in EVs is important to","options":["Reduce speed","Prevent battery overheating","Increase weight","Reduce voltage"],"answer":"Prevent battery overheating"},
+{"q":"Fast charging may cause","options":["Better battery life","Battery degradation","Fuel leakage","Tire wear"],"answer":"Battery degradation"},
+{"q":"Electric motors require","options":["Carburetor","Power electronics controller","Spark plug","Fuel pump"],"answer":"Power electronics controller"},
+{"q":"Hybrid vehicles require","options":["One control system","Complex energy management system","No software","No electronics"],"answer":"Complex energy management system"},
+{"q":"Battery safety risks include","options":["Freezing","Thermal runaway","Condensation","Cooling"],"answer":"Thermal runaway"},
+{"q":"Electric vehicle range depends mainly on","options":["Tire pressure","Battery capacity","Seat number","Vehicle color"],"answer":"Battery capacity"},
+{"q":"EV motor controllers regulate","options":["Fuel injection","Speed and torque","Oil pressure","Brake fluid"],"answer":"Speed and torque"},
+{"q":"The biggest challenge for EV mass adoption is","options":["Vehicle color","Charging infrastructure availability","Seat design","Tire materials"],"answer":"Charging infrastructure availability"},
+
+{"q":"Hybrid vehicles require synchronization between","options":["Steering and brakes","Engine and electric motor","Wheels and seats","Lights and horn"],"answer":"Engine and electric motor"},
+{"q":"Battery weight affects","options":["Music system","Vehicle efficiency and range","Seat comfort","Headlights"],"answer":"Vehicle efficiency and range"},
+{"q":"Lithium-ion batteries require","options":["No protection","Battery management system (BMS)","Spark plugs","Fuel injectors"],"answer":"Battery management system (BMS)"},
+{"q":"EV motor control uses","options":["Carburetor control","Inverter circuits","Fuel pumps","Exhaust systems"],"answer":"Inverter circuits"},
+{"q":"Electric vehicles are sensitive to","options":["Road color","Temperature variations","Seat design","Horn sound"],"answer":"Temperature variations"},
+{"q":"Battery capacity is measured in","options":["Volts","Amperes","kWh","Watts"],"answer":"kWh"},
+{"q":"Hybrid vehicles improve efficiency through","options":["Fuel overflow","Power splitting mechanisms","Tire inflation","Air conditioning"],"answer":"Power splitting mechanisms"},
+{"q":"EV charging levels include","options":["Level 0","Level 1, Level 2, Level 3","Level 10","Level 20"],"answer":"Level 1, Level 2, Level 3"},
+{"q":"Electric vehicles use controllers to regulate","options":["Fuel supply","Motor speed","Exhaust gases","Air intake"],"answer":"Motor speed"},
+{"q":"Future EV improvements focus on","options":["Bigger engines","Better battery technology","Larger fuel tanks","More exhaust pipes"],"answer":"Better battery technology"},
+
+{"q":"BEV stands for","options":["Battery Engine Vehicle","Battery Electric Vehicle","Bio Electric Vehicle","Battery Energy Vehicle"],"answer":"Battery Electric Vehicle"},
+{"q":"A vehicle powered entirely by batteries and electric motors is called","options":["Hybrid vehicle","Battery Electric Vehicle","Diesel vehicle","Petrol vehicle"],"answer":"Battery Electric Vehicle"},
+{"q":"PHEV stands for","options":["Power Hybrid Electric Vehicle","Plug-in Hybrid Electric Vehicle","Petrol Hybrid Electric Vehicle","Pure Hybrid Electric Vehicle"],"answer":"Plug-in Hybrid Electric Vehicle"},
+{"q":"A hybrid vehicle that can be charged from an external source is","options":["HEV","PHEV","BEV","FCEV"],"answer":"PHEV"},
+{"q":"FCEV stands for","options":["Fuel Combustion Electric Vehicle","Fuel Cell Electric Vehicle","Fast Charging Electric Vehicle","Fuel Controlled Electric Vehicle"],"answer":"Fuel Cell Electric Vehicle"},
+{"q":"Fuel cell vehicles use","options":["Petrol","Diesel","Hydrogen","Coal"],"answer":"Hydrogen"},
+{"q":"Mild hybrid vehicles use","options":["Only electric motor","Small electric motor assisting engine","Hydrogen fuel cell","Solar power only"],"answer":"Small electric motor assisting engine"},
+{"q":"Full hybrid vehicles can run on","options":["Engine only","Motor only","Both engine and motor","All of the above"],"answer":"All of the above"},
+{"q":"Range extended electric vehicles use","options":["Diesel engines only","Small engine to recharge battery","Solar panels","Gas turbines"],"answer":"Small engine to recharge battery"},
+{"q":"Electric two-wheelers generally use","options":["Diesel engines","Hub motors","Steam engines","Jet motors"],"answer":"Hub motors"},
+
+{"q":"Most modern EVs use","options":["DC series motors","Permanent Magnet Synchronous Motors (PMSM)","Steam turbines","Hydraulic motors"],"answer":"Permanent Magnet Synchronous Motors (PMSM)"},
+{"q":"Another commonly used EV motor is","options":["DC generator","Induction motor","Combustion motor","Hydraulic pump"],"answer":"Induction motor"},
+{"q":"Fuel cell electric vehicles generate electricity using","options":["Combustion","Electrochemical reactions","Friction","Magnetic induction"],"answer":"Electrochemical reactions"},
+{"q":"Hybrid vehicles help reduce","options":["Battery usage","Fuel consumption","Electricity demand","Vehicle weight"],"answer":"Fuel consumption"},
+{"q":"EV classification is mainly based on","options":["Wheel size","Energy source and powertrain","Color of vehicle","Seat capacity"],"answer":"Energy source and powertrain"},
+{"q":"The main components of an EV include","options":["Battery","Motor","Controller","All of the above"],"answer":"All of the above"},
+{"q":"EV battery stores energy in","options":["Mechanical form","Chemical form","Magnetic form","Thermal form"],"answer":"Chemical form"},
+{"q":"Power electronics in EVs mainly include","options":["Transformers","Inverters","Rectifiers only","Amplifiers"],"answer":"Inverters"},
+{"q":"The inverter converts","options":["AC to AC","DC to AC","AC to DC","DC to DC"],"answer":"DC to AC"},
+{"q":"The motor controller regulates","options":["Battery temperature","Motor speed and torque","Tire pressure","Steering angle"],"answer":"Motor speed and torque"},
+
+{"q":"EV power delivery path is","options":["Battery ? Engine ? Wheels","Battery ? Controller ? Motor ? Wheels","Fuel tank ? Motor ? Wheels","Battery ? Exhaust ? Wheels"],"answer":"Battery ? Controller ? Motor ? Wheels"},
+{"q":"EV layout eliminates","options":["Wheels","Fuel tank","Steering system","Suspension"],"answer":"Fuel tank"},
+{"q":"EVs may use single-speed transmission because","options":["Motor torque is variable","Electric motors provide wide speed range","No torque","No speed control"],"answer":"Electric motors provide wide speed range"},
+{"q":"Electric motor torque is maximum at","options":["High speed","Medium speed","Zero speed","Infinite speed"],"answer":"Zero speed"},
+{"q":"EVs use regenerative braking to","options":["Increase friction","Recover kinetic energy","Reduce torque","Increase noise"],"answer":"Recover kinetic energy"},
+{"q":"Regenerative braking converts","options":["Heat energy to electricity","Kinetic energy to electrical energy","Chemical energy to heat","Electricity to heat"],"answer":"Kinetic energy to electrical energy"},
+{"q":"EV controllers are usually based on","options":["Mechanical circuits","Power electronics","Pneumatics","Hydraulics"],"answer":"Power electronics"},
+{"q":"EV battery voltage typically ranges from","options":["5–10 V","20–30 V","200–800 V","1000–2000 V"],"answer":"200–800 V"},
+{"q":"EV drivetrain efficiency is generally around","options":["30%","50%","85–95%","10%"],"answer":"85–95%"},
+{"q":"Power electronics control","options":["Vehicle paint","Energy flow between battery and motor","Tire rotation","Seat adjustment"],"answer":"Energy flow between battery and motor"},
+
+{"q":"Traction motors must provide","options":["Low torque","High starting torque","Low efficiency","Low speed"],"answer":"High starting torque"},
+{"q":"Traction motors should have","options":["Low efficiency","High efficiency","Zero efficiency","Medium efficiency"],"answer":"High efficiency"},
+{"q":"EV motors typically operate at efficiency of","options":["30%","50%","90%","10%"],"answer":"90%"},
+{"q":"Electric motors provide","options":["Delayed torque","Instant torque","No torque","Random torque"],"answer":"Instant torque"},
+{"q":"A good traction motor should have","options":["Narrow speed range","Wide speed range","Fixed speed","Low torque"],"answer":"Wide speed range"},
+{"q":"Permanent magnet motors are popular due to","options":["Low efficiency","High power density","Low torque","Low speed"],"answer":"High power density"},
+{"q":"Induction motors are widely used because","options":["They require brushes","They are robust and reliable","They consume fuel","They need spark plugs"],"answer":"They are robust and reliable"},
+{"q":"Traction motors must handle","options":["Constant load only","Variable load conditions","No load","Static load only"],"answer":"Variable load conditions"},
+{"q":"Electric motors require","options":["Carburetors","Motor controllers","Fuel pumps","Spark plugs"],"answer":"Motor controllers"},
+{"q":"Traction motors convert","options":["Chemical energy to heat","Electrical energy to mechanical energy","Heat energy to electricity","Mechanical energy to fuel"],"answer":"Electrical energy to mechanical energy"},
+
+{"q":"Lithium battery advantage","options":["Low energy","High energy density","Heavy weight","Low voltage"],"answer":"High energy density"},{"q":"Tractive effort is defined as","options":["Battery power","Force required to move vehicle forward","Engine temperature","Vehicle weight"],"answer":"Force required to move vehicle forward"},
+{"q":"Tractive effort depends on","options":["Vehicle mass","Road gradient","Rolling resistance","All of the above"],"answer":"All of the above"},
+{"q":"Rolling resistance is caused by","options":["Air pressure","Tire deformation","Engine vibration","Steering"],"answer":"Tire deformation"},
+{"q":"Aerodynamic drag increases with","options":["Decrease in speed","Square of vehicle speed","Tire pressure","Battery capacity"],"answer":"Square of vehicle speed"},
+{"q":"Grade resistance occurs when","options":["Vehicle stops","Vehicle climbs a slope","Vehicle accelerates","Vehicle brakes"],"answer":"Vehicle climbs a slope"},
+{"q":"Total tractive effort equals","options":["Engine power only","Motor power only","Sum of resistive forces","Battery power"],"answer":"Sum of resistive forces"},
+{"q":"Vehicle acceleration depends on","options":["Motor torque","Vehicle mass","Tractive effort","All of the above"],"answer":"All of the above"},
+{"q":"Higher tractive effort results in","options":["Lower acceleration","Higher acceleration","No acceleration","Negative acceleration"],"answer":"Higher acceleration"},
+{"q":"Aerodynamic drag is significant at","options":["Low speeds","High speeds","Zero speed","Medium speeds only"],"answer":"High speeds"},
+{"q":"Vehicle performance includes","options":["Acceleration","Top speed","Range","All of the above"],"answer":"All of the above"},
+{"q":"EV energy consumption is measured in","options":["km/l","Wh/km","kg/km","m/s"],"answer":"Wh/km"},
+{"q":"Lower Wh/km indicates","options":["High energy consumption","Better efficiency","Low speed","High battery weight"],"answer":"Better efficiency"},
+{"q":"EV range depends mainly on","options":["Motor color","Battery capacity","Seat number","Vehicle width"],"answer":"Battery capacity"},
+{"q":"Hybrid vehicles combine","options":["Two engines","Electric motor and internal combustion engine","Solar panels and wind turbines","Diesel and steam engines"],"answer":"Electric motor and internal combustion engine"},
+{"q":"Parallel hybrid system allows","options":["Engine only","Motor only","Engine and motor to drive wheels together","No propulsion"],"answer":"Engine and motor to drive wheels together"},
+{"q":"Series hybrid uses","options":["Engine to drive wheels directly","Engine to generate electricity for motor","Petrol for motor","Solar power only"],"answer":"Engine to generate electricity for motor"},
+{"q":"Series-parallel hybrid combines","options":["Only engine power","Features of both series and parallel systems","Only electric motor","Only fuel cells"],"answer":"Features of both series and parallel systems"},
+{"q":"Hybrid systems improve efficiency by","options":["Increasing fuel consumption","Optimizing engine operation","Removing batteries","Increasing emissions"],"answer":"Optimizing engine operation"},
+{"q":"Hybrid vehicles use regenerative braking to","options":["Waste energy","Recharge battery","Reduce torque","Increase drag"],"answer":"Recharge battery"},
+{"q":"Energy management system in hybrids controls","options":["Seat position","Power distribution between engine and motor","Tire rotation","Horn sound"],"answer":"Power distribution between engine and motor"},{"q":"Plug-in hybrid electric vehicles can be charged from","options":["Fuel tanks","External electric power source","Wind turbines","Steam engines"],"answer":"External electric power source"},
+{"q":"PHEVs have","options":["Small batteries","Larger batteries than regular hybrids","No batteries","No motors"],"answer":"Larger batteries than regular hybrids"},
+{"q":"PHEVs allow","options":["Only fuel operation","Electric driving for short distances","Only diesel operation","Only hydrogen operation"],"answer":"Electric driving for short distances"},
+{"q":"Range extended EVs use","options":["Large engines","Small engine as generator","No batteries","Steam engines"],"answer":"Small engine as generator"},
+{"q":"In range-extended EVs, wheels are driven by","options":["Engine only","Electric motor","Generator","Fuel cell"],"answer":"Electric motor"},
+{"q":"Range extender engines are used to","options":["Drive wheels directly","Recharge battery","Increase speed","Reduce torque"],"answer":"Recharge battery"},
+{"q":"PHEVs reduce","options":["Electricity usage","Fuel consumption","Battery life","Motor power"],"answer":"Fuel consumption"},
+{"q":"PHEVs support","options":["Solar charging only","Grid charging","Wind charging","Coal charging"],"answer":"Grid charging"},
+{"q":"Range extended vehicles combine","options":["Solar and steam engines","Electric vehicle and generator engine","Diesel engines only","Hydrogen engines"],"answer":"Electric vehicle and generator engine"},
+{"q":"The main advantage of range extender EVs is","options":["Short range","Extended driving range","Higher emissions","No batteries"],"answer":"Extended driving range"},
+{"q":"Fuel cell vehicles use","options":["Petrol","Diesel","Hydrogen fuel","LPG"],"answer":"Hydrogen fuel"},
+{"q":"Fuel cells produce electricity through","options":["Combustion","Electrochemical reaction","Friction","Magnetic field"],"answer":"Electrochemical reaction"},
+{"q":"By-product of hydrogen fuel cell is","options":["CO2","NOx","Water","Sulfur"],"answer":"Water"},
+{"q":"Fuel cell vehicles generate","options":["Mechanical energy directly","Electric energy","Thermal energy only","Nuclear energy"],"answer":"Electric energy"},
+{"q":"Fuel cell vehicles drive wheels using","options":["Engine","Electric motor","Generator","Compressor"],"answer":"Electric motor"},
+{"q":"Hydrogen fuel cells are environmentally friendly because they emit","options":["CO2","NOx","Water vapor","Smoke"],"answer":"Water vapor"},
+{"q":"Fuel cell vehicles require","options":["Petrol tanks","Hydrogen storage tanks","Coal storage","Oil tanks"],"answer":"Hydrogen storage tanks"},
+{"q":"Fuel cell vehicles are considered","options":["Conventional vehicles","Zero emission vehicles","Diesel vehicles","Steam vehicles"],"answer":"Zero emission vehicles"},
+{"q":"One challenge of fuel cell vehicles is","options":["High efficiency","Hydrogen storage and infrastructure","Low emissions","Quiet operation"],"answer":"Hydrogen storage and infrastructure"},
+{"q":"Fuel cell electric vehicles are part of","options":["Conventional transport","Future clean transportation systems","Steam transport","Coal transport"],"answer":"Future clean transportation systems"} 
+];
+
+
+/* VARIABLES */
+
+let questions=[];
+let answers={};
+let current=0;
+let regNumber="";
+
+/* SHUFFLE */
+
+function shuffle(a){
+
+for(let i=a.length-1;i>0;i--){
+let j=Math.floor(Math.random()*(i+1));
+[a[i],a[j]]=[a[j],a[i]];
+}
+
+return a;
+
+}
+
+/* START TEST */
+
+function startTest(){
+
+let reg=document.getElementById("reg").value.trim();
+
+if(!/^[0-9]{16}$/.test(reg)){
+alert("Register number must be 16 digits");
+return;
+}
+
+regNumber=reg;
+
+fetch(API+"?reg="+reg)
+
+.then(r=>r.json())
+
+.then(data=>{
+
+if(data.status=="already"){
+
+alert("You already attended the test");
+return;
+
+}
+
+beginExam();
+
+})
+
+.catch(()=>{
+
+beginExam();
+
+});
+
+}
+
+/* BEGIN EXAM */
+
+function beginExam(){
+
+questions=shuffle(allQuestions).slice(0,25);
+
+document.getElementById("login").style.display="none";
+document.getElementById("test").style.display="block";
+
+enterFullscreen();
+
+startCamera();
+
+loadQuestion();
+
+}
+
+/* LOAD QUESTION */
+
+function loadQuestion(){
+
+let q=questions[current];
+
+let html="<h3>Question "+(current+1)+"</h3>";
+html+="<p>"+q.q+"</p>";
+
+q.options.forEach(o=>{
+
+html+=`
+<label class="option">
+<input type="radio" name="opt" value="${o}"> ${o}
+</label>
+`;
+
+});
+
+document.getElementById("question").innerHTML=html;
+
+}
+
+/* NEXT */
+
+function next(){
+
+let opt=document.querySelector('input[name="opt"]:checked');
+
+if(!opt){
+alert("Select answer");
+return;
+}
+
+answers[current]=opt.value;
+
+current++;
+
+if(current>=questions.length){
+
+submitTest();
+return;
+
+}
+
+loadQuestion();
+
+}
+
+/* SUBMIT */
+
+function submitTest(){
+
+let payload={
+
+register:regNumber,
+time:new Date().toISOString(),
+answers:answers
+
+};
+
+fetch(API,{
+
+method:"POST",
+body:JSON.stringify(payload)
+
+});
+
+alert("Test submitted");
+
+location.reload();
+
+}
+
+/* FULLSCREEN */
+
+function enterFullscreen(){
+
+let e=document.documentElement;
+
+if(e.requestFullscreen){
+
+e.requestFullscreen();
+
+}
+
+}
+
+/* FULLSCREEN EXIT DETECT */
+
+document.addEventListener("fullscreenchange",function(){
+
+if(!document.fullscreenElement){
+
+alert("Fullscreen exited. Exam submitted.");
+
+submitTest();
+
+}
+
+});
+
+/* TAB CHANGE */
+
+document.addEventListener("visibilitychange",()=>{
+
+if(document.hidden){
+
+alert("Tab change detected. Exam submitted.");
+
+submitTest();
+
+}
+
+});
+
+/* WINDOW BLUR */
+
+window.onblur=function(){
+
+alert("Window change detected. Exam submitted.");
+
+submitTest();
+
+};
+
+/* BLOCK RIGHT CLICK */
+
+document.addEventListener("contextmenu",e=>e.preventDefault());
+
+/* BLOCK COPY */
+
+document.addEventListener("copy",e=>e.preventDefault());
+document.addEventListener("paste",e=>e.preventDefault());
+
+/* BLOCK DEVTOOLS */
+
+document.onkeydown=function(e){
+
+if(e.keyCode==123) return false;
+
+if(e.ctrlKey && e.shiftKey && e.keyCode==73) return false;
+
+if(e.ctrlKey && e.keyCode==85) return false;
+
+};
+
+/* SCREENSHOT DETECT */
+
+document.addEventListener("keyup",function(e){
+
+if(e.key=="PrintScreen"){
+
+navigator.clipboard.writeText("");
+
+alert("Screenshot blocked");
+
+}
+
+});
+
+/* AUTO SAVE */
+
+setInterval(()=>{
+
+if(Object.keys(answers).length>0){
+
+fetch(API,{
+
+method:"POST",
+body:JSON.stringify({
+
+register:regNumber,
+autosave:true,
+answers:answers
+
+})
+
+});
+
+}
+
+},15000);
+
+/* CAMERA MONITOR */
+
+function startCamera(){
+
+navigator.mediaDevices.getUserMedia({video:true})
+
+.then(stream=>{
+
+document.getElementById("cam").srcObject=stream;
+
+});
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h2>Electric Vehicle Online Examination</h2>
+
+<div id="box">
+
+<div id="login">
+
+Enter Register Number (16 digits)
+
+<br><br>
+
+<input id="reg" maxlength="16">
+
+<br><br>
+
+<button onclick="startTest()">Start Test</button>
+
+</div>
+
+<div id="test" style="display:none">
+
+<div id="question"></div>
+
+<br>
+
+<button onclick="next()">Next</button>
+
+</div>
+
+</div>
+
+<video id="cam" autoplay></video>
+
+</body>
+</html>
